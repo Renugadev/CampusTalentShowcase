@@ -1,0 +1,31 @@
+<h2>Approved Talents</h2>
+
+
+<hr>
+
+{% for t in talents %}
+<hr>
+<b>{{ t[2] }}</b> ({{ t[3] }}) by {{ t[1] }}<br>
+<img src="/static/uploads/{{ t[4] }}" width="200"><br>
+Rating: {{ ratings[t[0]] or "No rating yet" }}<br>
+
+<form action="/rate/{{t[0]}}" method="post">
+<input type="number" name="rating" min="1" max="5">
+<button>Rate</button>
+</form>
+
+<form action="/comment/{{t[0]}}" method="post">
+<input name="comment">
+<button>Comment</button>
+</form>
+
+{% for c in comments %}
+{% if c[1] == t[0] %}
+<p>💬 {{ c[2] }}</p>
+{% endif %}
+{% endfor %}
+
+{% endfor %}
+
+<!-- Optional: Another Back/Home button at the bottom -->
+<a href="/" style="text-decoration:none; padding:8px 15px; background-color:#4CAF50; color:white; border-radius:5px;">🏠 Home</a>

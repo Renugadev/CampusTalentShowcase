@@ -1,0 +1,11 @@
+<h2>Admin Dashboard</h2>
+<a href="/logout">Logout</a>
+<hr>
+{% for t in data %}
+<p>
+{{t[2]}} by {{t[1]}} - Status: {{t[5]}}
+{% if t[5] == 'Pending' %}
+<a href="/approve/{{t[0]}}">Approve</a>
+{% endif %}
+</p>
+{% endfor %}
